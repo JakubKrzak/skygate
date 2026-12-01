@@ -1,27 +1,35 @@
 package com.bush.skygate.common.crypto;
 
+import jakarta.validation.constraints.*;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.validation.annotation.Validated;
 
 import java.util.Map;
 import java.util.TreeSet;
 
 /**
- * Configuration of the keys used for document number encryption,
- * bound from the {@code app.document-number-encryption} prefix.
+ * Document number encryption keys, bound from
+ * {@code app.document-number-encryption}.
  * <p>
- * Several key versions can be configured at once to support key rotation.
+ * More than one version can be configured to allow key rotation.
+ * Key values are not validated, and neither is the presence of
+ * {@code currentVersion} in {@code keys}.
  * <p>
- * The values are not validated yet. {@code toString()} is overridden
- * so that it never exposes key material, but {@code keys()} still returns it,
- * so its result must not be logged.
+ * {@code toString()} prints key versions only. Don't log {@code keys()}.
  *
- * @param currentVersion identifier of the current key version, e.g. {@code "00"}
- * @param keys           encryption keys mapped by their version identifier
+ * @param currentVersion current key version, three digits, e.g. {@code "000"}
+ * @param keys           keys by version
  */
+@Validated
 @ConfigurationProperties(prefix = "app.document-number-encryption")
 public record CryptoProperties(
+
+        @NotBlank
+        @Pattern(regexp = "\\d{3}")
         String currentVersion,
-        Map<String, String> keys
+
+        @NotEmpty
+        Map<@Pattern(regexp = "\\d{3}") String, @NotBlank String> keys
         ) {
 
     @Override
@@ -29,5 +37,6 @@ public record CryptoProperties(
         return "CryptoProperties[currentVersion=%s, keyVersions=%s]"
                 .formatted(currentVersion, new TreeSet<>(keys.keySet()));
     }
+
 
 }
