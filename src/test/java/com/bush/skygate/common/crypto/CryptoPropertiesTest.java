@@ -6,10 +6,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.util.Map;
 
 class CryptoPropertiesTest {
-    private static final String CURRENT_VERSION = "01";
+    private static final String CURRENT_VERSION = "001";
     private static final Map<String, String> KEYS = Map.of(
-            "00", "FAKE-KEY-00",
-            "01", "FAKE-KEY-01"
+            "000", "FAKE-KEY-00",
+            "001", "FAKE-KEY-01"
     );
 
     @Test
@@ -26,6 +26,6 @@ class CryptoPropertiesTest {
         String result = cryptoProperties.toString();
 
         assertThat(result).contains("currentVersion=%s".formatted(CURRENT_VERSION));
-        assertThat(result).contains("keyVersions=[00, 01]");
+        assertThat(result).contains("keyVersions=[000, 001]");
     }
 }
