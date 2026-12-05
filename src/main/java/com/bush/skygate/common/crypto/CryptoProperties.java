@@ -30,7 +30,7 @@ public record CryptoProperties(
 
         @NotEmpty
         Map<@Pattern(regexp = "\\d{3}") String, @NotBlank String> keys
-        ) {
+) {
 
     @Override
     public String toString(){
