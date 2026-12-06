@@ -21,8 +21,7 @@ public class BlindIndexService {
     private final SecretKey secretKey;
 
 
-
-    public BlindIndexService(BlindIndexProperties blindIndexProperties){
+    public BlindIndexService(BlindIndexProperties blindIndexProperties) {
         this.secretKey = createSecretKey(blindIndexProperties.key());
     }
 
@@ -40,59 +39,57 @@ public class BlindIndexService {
     //klucz zamienic na bajty
     //
 
-    private String requireNonBlank(String key){
-        if(key == null){
+    private String requireNonBlank(String key) {
+        if (key == null) {
             throw new IllegalArgumentException("hash key is null");
         }
-        if(key.isBlank()){
+        if (key.isBlank()) {
             throw new IllegalArgumentException("hash key is blank");
         }
         return key;
     }
 
-    private byte[] decodeKey(String key){
+    private byte[] decodeKey(String key) {
         byte[] keyBytes;
         try {
-             keyBytes = Base64.getDecoder().decode(key);
-        } catch (IllegalArgumentException e){
+            keyBytes = Base64.getDecoder().decode(key);
+        } catch (IllegalArgumentException e) {
             throw new IllegalArgumentException("Key is not valid Base64");
         }
-        if(keyBytes.length != KEY_LENGTH_BYTES){
+        if (keyBytes.length != KEY_LENGTH_BYTES) {
             throw new IllegalArgumentException("Key must be %d bytes, current length of bytes=%d"
                     .formatted(KEY_LENGTH_BYTES, keyBytes.length));
         }
         return keyBytes;
     }
 
-    private SecretKey createSecretKey(String key){
+    private SecretKey createSecretKey(String key) {
         byte[] keyBytes = decodeKey(requireNonBlank(key));
-        return new SecretKeySpec(keyBytes,ALGORITHM);
+        return new SecretKeySpec(keyBytes, ALGORITHM);
     }
 
-    private byte[] encodePlainText(String plainText){
-        if(plainText == null){
+    private byte[] encodePlainText(String plainText) {
+        if (plainText == null) {
             throw new IllegalArgumentException("plain text is null");
         }
-        if(plainText.isBlank()){
+        if (plainText.isBlank()) {
             throw new IllegalArgumentException("plain text is empty");
         }
         return plainText.getBytes(StandardCharsets.UTF_8);
     }
 
 
-    public String hash(String plainText){
+    public String hash(String plainText) {
         byte[] hashed;
         try {
             Mac mac = Mac.getInstance(ALGORITHM);
             mac.init(secretKey);
             hashed = mac.doFinal(encodePlainText(plainText));
-        } catch(GeneralSecurityException e){
+        } catch (GeneralSecurityException e) {
             throw new IllegalStateException("Failed to hash ", e);
         }
-        if(hashed == null) {
-            throw new IllegalStateException("Hash is empty");
-        }
-        if(hashed.length != HASH_LENGTH_BYTES){
+
+        if (hashed.length != HASH_LENGTH_BYTES) {
             throw new IllegalArgumentException("Hash bytes length");
         }
         return Base64.getEncoder().encodeToString(hashed);
