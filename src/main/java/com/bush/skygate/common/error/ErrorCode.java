@@ -2,20 +2,26 @@ package com.bush.skygate.common.error;
 
 import org.springframework.http.HttpStatus;
 
-public enum ErrorCode{
+public enum ErrorCode {
     FLIGHT_NOT_SCHEDULED(HttpStatus.CONFLICT),
     FLIGHT_NOT_FOUND(HttpStatus.NOT_FOUND),
     FLIGHT_EXISTS(HttpStatus.CONFLICT),
 
     BOOKING_NOT_FOUND(HttpStatus.NOT_FOUND),
-    BOOKING_ALREADY_CANCELLED(HttpStatus.CONFLICT);
+    BOOKING_ALREADY_CANCELLED(HttpStatus.CONFLICT),
+
+    VALIDATION_FAILED(HttpStatus.BAD_REQUEST),
+
+    PERSON_ALREADY_EXISTS(HttpStatus.CONFLICT),
+    INVALID_DOCUMENT_NUMBER(HttpStatus.BAD_REQUEST);
+
     private final HttpStatus status;
 
-    ErrorCode(HttpStatus status){
+    ErrorCode(HttpStatus status) {
         this.status = status;
     }
 
-    public HttpStatus getStatus(){
+    public HttpStatus getStatus() {
         return status;
     }
 }

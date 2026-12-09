@@ -1,5 +1,9 @@
 package com.bush.skygate.person;
 
+import com.bush.skygate.person.exception.InvalidDocumentNumber;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonValue;
+
 import java.text.Normalizer;
 import java.util.Locale;
 import java.util.Objects;
@@ -14,6 +18,16 @@ public record DocumentNumber(String value) {
         value = validate(value);
     }
 
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    private static DocumentNumber from(String value) {
+        return new DocumentNumber(value);
+    }
+
+    @JsonValue
+    public String value(){
+        return value;
+    }
+
     private static String normalize(String value){
         String normalized = Normalizer.normalize(value, Normalizer.Form.NFKC)
                 .toUpperCase(Locale.ROOT);
@@ -22,7 +36,7 @@ public record DocumentNumber(String value) {
 
     private static String validate(String value) {
         if (!VALID_FORMAT.matcher(value).matches()) {
-            throw new IllegalArgumentException("document number has invalid format");
+            throw new InvalidDocumentNumber();
         }
         return value;
     }
