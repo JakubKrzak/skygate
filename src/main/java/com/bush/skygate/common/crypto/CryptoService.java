@@ -32,9 +32,9 @@ public class CryptoService {
         private static final int TAG_SIZE = 128;
 
 
-        public CryptoService(CryptoProperties cryptoProperties){
+    public CryptoService(CryptoProperties cryptoProperties){
                 this.cryptoProperties = cryptoProperties;
-        }
+    }
 
 
         /**
@@ -75,7 +75,9 @@ public class CryptoService {
 
         }
 
-
+        public String getCurrentEncryptionKeyVersion(){
+            return currentVersionKey();
+        }
 
         /**
          * Encrypts a document number with the currently active key.

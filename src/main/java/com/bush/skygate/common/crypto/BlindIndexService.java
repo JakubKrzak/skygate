@@ -25,19 +25,6 @@ public class BlindIndexService {
         this.secretKey = createSecretKey(blindIndexProperties.key());
     }
 
-    //Data transformation
-    //1.Decode secrete key -> byte[32] <>
-    //2.secret key bytes -> SecretKey <>
-    //3.Mac + key -> obiekt Mac
-
-
-//    //hash
-//    public String hash(String value){
-//        //
-//    }
-
-    //klucz zamienic na bajty
-    //
 
     private String requireNonBlank(String key) {
         if (key == null) {
