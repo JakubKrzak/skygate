@@ -1,5 +1,6 @@
 package com.bush.skygate.person.dto;
 
+import com.bush.skygate.person.DocumentNumber;
 import com.bush.skygate.person.DocumentType;
 import com.bush.skygate.person.Gender;
 
