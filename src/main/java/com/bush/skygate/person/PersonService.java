@@ -6,10 +6,14 @@ import com.bush.skygate.common.error.BusinessRuleException;
 import com.bush.skygate.common.error.ErrorCode;
 import com.bush.skygate.person.dto.PersonCreateRequest;
 import com.bush.skygate.person.dto.PersonVerificationResponse;
+import com.bush.skygate.person.exception.PersonNotFoundException;
 import jakarta.validation.Valid;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Optional;
+import java.util.UUID;
 
 @Service
 @Transactional(readOnly = true)
@@ -45,4 +49,13 @@ public class PersonService {
         }
     }
 
-}
+    public PersonVerificationResponse getByPublicId(UUID publicId){
+         Person person = personRepository.findByPublicId(publicId)
+                 .orElseThrow(() -> new PersonNotFoundException(publicId));
+
+         String documentNumber = cryptoService.decrypt(person.getDocumentNumberEncrypted(), person.getKeyVersion());
+         return mapper.toResponse(person, documentNumber);
+         }
+    }
+
+
