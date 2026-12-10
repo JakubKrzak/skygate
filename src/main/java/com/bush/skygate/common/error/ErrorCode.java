@@ -13,7 +13,8 @@ public enum ErrorCode {
     VALIDATION_FAILED(HttpStatus.BAD_REQUEST),
 
     PERSON_ALREADY_EXISTS(HttpStatus.CONFLICT),
-    INVALID_DOCUMENT_NUMBER(HttpStatus.BAD_REQUEST);
+    INVALID_DOCUMENT_NUMBER(HttpStatus.BAD_REQUEST),
+    PERSON_NOT_FOUND(HttpStatus.NOT_FOUND);
 
     private final HttpStatus status;
 
