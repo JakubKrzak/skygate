@@ -1,6 +1,6 @@
 package com.bush.skygate.common.error;
 
-import com.bush.skygate.person.exception.InvalidDocumentNumber;
+import com.bush.skygate.person.exception.InvalidDocumentNumberException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.LoggerFactory;
@@ -65,7 +65,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
             HttpHeaders headers,
             HttpStatusCode status,
             WebRequest request){
-        if(ex.getMostSpecificCause() instanceof InvalidDocumentNumber cause){
+        if(ex.getMostSpecificCause() instanceof InvalidDocumentNumberException cause){
             log.warn("Invalid document number signature in request body");
             ErrorCode code = ErrorCode.INVALID_DOCUMENT_NUMBER;
             ProblemDetail problem = ProblemDetail.forStatusAndDetail(code.getStatus(), cause.getMessage());

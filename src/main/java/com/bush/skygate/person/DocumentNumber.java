@@ -1,6 +1,6 @@
 package com.bush.skygate.person;
 
-import com.bush.skygate.person.exception.InvalidDocumentNumber;
+import com.bush.skygate.person.exception.InvalidDocumentNumberException;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
@@ -36,7 +36,7 @@ public record DocumentNumber(String value) {
 
     private static String validate(String value) {
         if (!VALID_FORMAT.matcher(value).matches()) {
-            throw new InvalidDocumentNumber();
+            throw new InvalidDocumentNumberException();
         }
         return value;
     }
