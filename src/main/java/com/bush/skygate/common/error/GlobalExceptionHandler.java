@@ -107,4 +107,13 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
     }
 
+    /**
+     * Maps "already exists" errors to 409 Conflict.
+     */
+    @ExceptionHandler(ResourceAlreadyExistsException.class)
+    public ProblemDetail handelAlreadyExists(ResourceAlreadyExistsException ex){
+        log.debug("Resource already exists {}", ex.getMessage());
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+    }
+
 }
