@@ -21,14 +21,14 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.test.util.ReflectionTestUtils;
 
+import javax.print.Doc;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.Optional;
 import java.util.UUID;
 
 import static com.bush.skygate.person.fixtures.PersonFixtures.*;
-import static org.mockito.Mockito.verifyNoInteractions;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 public class PersonServiceTest {
@@ -74,9 +74,6 @@ public class PersonServiceTest {
 
     }
 
-    //dodawanie
-    // poprawne dodane do abzy
-    // nie poprawne i rzucenie
 
     @Test
     void createPerson_returnCreatedPerson(){
@@ -109,8 +106,11 @@ public class PersonServiceTest {
         when(mapper.toEntity(request, DOCUMENT_HASH, DOCUMENT_CIPHERTEXT, KEY_VERSION)).thenReturn(person);
         when(personRepository.saveAndFlush(person)).thenThrow(new DataIntegrityViolationException("irrelevant"));
 
+
         assertThatThrownBy(() -> personService.createPerson(request))
                 .isInstanceOf(PersonAlreadyExistsException.class);
+
+        verify(mapper, never()).toResponse(person, DOCUMENT_NUMBER);
     }
 
 
