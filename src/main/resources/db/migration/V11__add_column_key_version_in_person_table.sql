@@ -1,0 +1,2 @@
+ALTER TABLE person
+    ADD COLUMN key_version VARCHAR(3) NOT NULL;
