@@ -15,6 +15,11 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.UUID;
 
+/**
+ * A single flight on a specific date, with its route, times, gate and seat capacity.
+ * <p>
+ * The same flight number can exist on many dates, so it is not unique on its own.
+ */
 @Entity
 @Table(name = "flight")
 @Getter
@@ -66,6 +71,13 @@ public class Flight extends BaseEntity {
             nullable = false)
     private String destination;
 
+    /**
+     * Creates a {@code SCHEDULED} flight. Flight number, airports and gate are stored in upper case.
+     *
+     * @param origin      3-letter IATA code of the departure airport
+     * @param destination 3-letter IATA code of the arrival airport
+     * @param capacity    number of seats
+     */
     public Flight(String flightNumber, String origin, String destination,
                   Short capacity, LocalDate scheduledDepartureDate ,Instant estimatedDepartureAt, String gate, Instant boardingAt,
                   Instant gateClosesAt) {

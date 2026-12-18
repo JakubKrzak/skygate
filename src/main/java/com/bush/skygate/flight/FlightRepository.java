@@ -12,6 +12,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 
+/** Data access for {@link Flight}. */
 public interface FlightRepository extends JpaRepository<Flight, Long> {
     /** Finds a flight by its externally visible UUID. */
     Optional<Flight> findByPublicId(UUID publicId);

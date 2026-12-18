@@ -16,6 +16,7 @@ import java.util.UUID;
 
 
 
+/** REST endpoints for searching and creating flights. */
 @RestController
 @RequestMapping("/api/v1/flights")
 public class FlightController {
