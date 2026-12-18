@@ -2,8 +2,6 @@ package com.bush.skygate.person;
 
 import com.bush.skygate.common.crypto.BlindIndexService;
 import com.bush.skygate.common.crypto.CryptoService;
-import com.bush.skygate.common.error.BusinessRuleException;
-import com.bush.skygate.common.error.ErrorCode;
 import com.bush.skygate.person.dto.PersonCreateRequest;
 import com.bush.skygate.person.dto.PersonVerificationResponse;
 import com.bush.skygate.person.exception.PersonAlreadyExistsException;
