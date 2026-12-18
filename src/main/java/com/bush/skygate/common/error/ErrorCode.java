@@ -12,6 +12,7 @@ public enum ErrorCode {
 
     BOOKING_NOT_FOUND(HttpStatus.NOT_FOUND),
     BOOKING_ALREADY_CANCELLED(HttpStatus.CONFLICT),
+    BOOKING_CANCELLED(HttpStatus.CONFLICT),
 
     VALIDATION_FAILED(HttpStatus.BAD_REQUEST),
 

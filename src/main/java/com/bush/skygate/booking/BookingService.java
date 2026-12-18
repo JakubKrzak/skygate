@@ -1,6 +1,8 @@
 package com.bush.skygate.booking;
 
 import com.bush.skygate.booking.dto.BookingResponse;
+import com.bush.skygate.booking.exception.BookingCancelledException;
+import com.bush.skygate.booking.exception.BookingNotFoundException;
 import com.bush.skygate.booking.utils.BookingReferenceGenerator;
 import com.bush.skygate.common.error.BusinessRuleException;
 import com.bush.skygate.common.error.ErrorCode;
@@ -53,4 +55,29 @@ public class BookingService {
         return bookingMapper.toResponse(booking);
     }
 
+    /**
+     * Returns the booking entity for use by other services, after checking it is still confirmed.
+     *
+     * @param publicId externally visible booking identifier
+     * @return the managed booking entity
+     * @throws BookingNotFoundException  if the booking does not exist
+     * @throws BookingCancelledException if the booking is not confirmed
+     */
+    public Booking getBookingConfirmedOrThrow(UUID publicId){
+        Booking booking = getBookingOrThrow(publicId);
+        assertBookingConfirmed(booking);
+        return booking;
+    }
+
+    private Booking getBookingOrThrow(UUID publicId){
+        return bookingRepository.findByPublicId(publicId)
+                .orElseThrow(() -> new BookingNotFoundException(publicId));
+    }
+
+    private void assertBookingConfirmed(Booking booking){
+        BookingStatus bookingStatus = booking.getStatus();
+        if(bookingStatus != BookingStatus.CONFIRMED){
+            throw new BookingCancelledException(booking.getPublicId());
+        }
+    }
 }
