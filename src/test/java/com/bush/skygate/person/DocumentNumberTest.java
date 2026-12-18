@@ -1,5 +1,6 @@
 package com.bush.skygate.person;
 
+import com.bush.skygate.person.exception.InvalidDocumentNumberException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -45,8 +46,7 @@ class DocumentNumberTest {
     })
     void constructor_invalidFormat_throws(String raw) {
         assertThatThrownBy(() -> new DocumentNumber(raw))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("document number has invalid format");
+                .isInstanceOf(InvalidDocumentNumberException.class);
     }
 
     @Test
