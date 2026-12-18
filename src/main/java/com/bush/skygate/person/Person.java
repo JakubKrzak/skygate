@@ -11,6 +11,12 @@ import org.hibernate.type.SqlTypes;
 import java.time.LocalDate;
 import java.util.Locale;
 
+/**
+ * A real person with the travel document used to verify identity at the airport.
+ * <p>
+ * The document number is never stored in plain text: a blind index hash allows lookups,
+ * and the encrypted value allows decryption for authorized operators.
+ */
 @Entity
 @Table(name = "person")
 @Getter
@@ -57,6 +63,13 @@ public class Person extends BaseEntity {
     @Column(name = "key_version", length = 3, nullable = false)
     private String keyVersion;
 
+    /**
+     * Creates a person. Names are trimmed; country codes are stored in upper case.
+     *
+     * @param documentNumberHash      blind index hash of the document number, used for lookups
+     * @param documentNumberEncrypted encrypted document number
+     * @param keyVersion              version of the encryption key used
+     */
     public Person(String firstName, String lastName, LocalDate dateOfBirth, Gender gender,
                   String nationality, DocumentType documentType, String documentIssuingCountry,
                   LocalDate documentExpiryDate, String documentNumberHash,

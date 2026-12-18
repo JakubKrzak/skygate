@@ -7,6 +7,13 @@ import jakarta.validation.constraints.*;
 
 import java.time.LocalDate;
 
+/**
+ * Request to register a person with a travel document.
+ *
+ * @param nationality           3-letter country code
+ * @param documentIssuingCountry 3-letter country code of the issuing state
+ * @param documentNumber        document number in plain text; it is hashed and encrypted before saving
+ */
 public record PersonCreateRequest(
 
         @NotBlank(message = "First name must not be blank")

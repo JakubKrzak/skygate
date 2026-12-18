@@ -12,10 +12,13 @@ import jakarta.validation.Valid;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.Optional;
 import java.util.UUID;
 
+/**
+ * Business logic for persons: registering them and returning their verification data.
+ * <p>
+ * Read-only by default; methods that save data override this with {@code @Transactional}.
+ */
 @Service
 @Transactional(readOnly = true)
 public class PersonService {
@@ -72,6 +75,19 @@ public class PersonService {
 
          return mapper.toResponse(person, documentNumber);
          }
+
+    /**
+     * Returns the person entity for use by other services.
+     *
+     * @throws PersonNotFoundException if no person has this public id
+     */
+    public Person getPersonOrThrow(UUID publicId){
+        return personRepository.findByPublicId(publicId)
+                .orElseThrow(() -> new PersonNotFoundException(publicId));
+    }
+
+
+
     }
 
 
