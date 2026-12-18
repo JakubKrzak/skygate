@@ -6,6 +6,7 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 import java.util.UUID;
 
+/** Data access for {@link Booking}. */
 public interface BookingRepository extends JpaRepository<Booking, Long> {
     /**
      * Finds a booking by its public identifier.

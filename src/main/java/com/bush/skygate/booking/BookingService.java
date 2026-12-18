@@ -10,6 +10,11 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.Optional;
 import java.util.UUID;
 
+/**
+ * Business logic for bookings.
+ * <p>
+ * Read-only: bookings are looked up here, not created.
+ */
 @Service
 @Transactional(readOnly = true)
 public class BookingService {

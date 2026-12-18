@@ -5,6 +5,7 @@ import com.bush.skygate.booking.dto.BookingResponse;
 import org.mapstruct.Mapper;
 import org.mapstruct.ReportingPolicy;
 
+/** Maps {@link Booking} to its API representation. */
 @Mapper(componentModel = "spring",
         unmappedTargetPolicy = ReportingPolicy.ERROR)
 public interface BookingMapper {
