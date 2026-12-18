@@ -21,6 +21,7 @@ import java.util.List;
 import java.util.Map;
 
 
+/** Translates exceptions from all controllers into RFC 9457 {@code ProblemDetail} responses. */
 @RestControllerAdvice
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
@@ -58,6 +59,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return problem;
     }
 
+    /** Returns a specific error code when the body contains an invalid document number. */
     @Override
     protected ResponseEntity<Object> handleHttpMessageNotReadable(
             HttpMessageNotReadableException ex,
@@ -78,6 +80,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
 
 
+    /** Returns 400 with a map of invalid fields and their messages. */
     @Override
     protected @Nullable ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex,
                                                                             HttpHeaders headers,
@@ -101,6 +104,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return handleExceptionInternal(ex, problem, headers, code.getStatus(), request);
     }
 
+    /** Maps "not found" errors to 404. */
     @ExceptionHandler(ResourceNotFoundException.class)
     public ProblemDetail handleNotFound(ResourceNotFoundException ex){
         log.debug("Resource not found {}", ex.getMessage());

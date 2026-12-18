@@ -12,6 +12,12 @@ import java.security.NoSuchAlgorithmException;
 import java.util.Base64;
 import java.util.Locale;
 
+/**
+ * Computes a blind index: a keyed HMAC-SHA256 hash of a value, used to search encrypted data.
+ * <p>
+ * The same input always gives the same hash, so equality lookups work without decrypting,
+ * but the hash cannot be reversed without the secret key.
+ */
 @Component
 public class BlindIndexService {
     private static final int KEY_LENGTH_BYTES = 32;
@@ -21,6 +27,10 @@ public class BlindIndexService {
     private final SecretKey secretKey;
 
 
+    /**
+     * @param blindIndexProperties configuration holding the Base64-encoded 32-byte key
+     * @throws IllegalArgumentException if the key is missing, not valid Base64 or has the wrong length
+     */
     public BlindIndexService(BlindIndexProperties blindIndexProperties) {
         this.secretKey = createSecretKey(blindIndexProperties.key());
     }
@@ -66,6 +76,13 @@ public class BlindIndexService {
     }
 
 
+    /**
+     * Hashes a value with the secret key.
+     *
+     * @param plainText the value to hash; must not be {@code null} or blank
+     * @return the Base64-encoded HMAC-SHA256 hash
+     * @throws IllegalArgumentException if the value is {@code null} or blank
+     */
     public String hash(String plainText) {
         byte[] hashed;
         try {

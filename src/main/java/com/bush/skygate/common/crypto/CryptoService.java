@@ -75,6 +75,7 @@ public class CryptoService {
 
         }
 
+        /** Returns the version of the key currently used for encryption; store it next to the ciphertext. */
         public String getCurrentEncryptionKeyVersion(){
             return currentVersionKey();
         }
