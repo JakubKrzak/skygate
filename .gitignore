@@ -37,6 +37,7 @@ CLAUDE.md
 
 #env
 .env
-
+.envrc
 ### Logs ###
 logs/
+.todo/
