@@ -113,5 +113,19 @@ public class PersonServiceTest {
         verify(mapper, never()).toResponse(person, DOCUMENT_NUMBER);
     }
 
+    @Test
+    void getPersonOrThrow_returnPerson_whenPersonExist(){
+        Person person = createNewPerson();
 
+        when(personRepository.findByPublicId(PUBLIC_ID)).thenReturn(Optional.of(person));
+        Person result = personService.getPersonOrThrow(PUBLIC_ID);
+        assertThat(result).isSameAs(person);
+    }
+
+    @Test
+    void getPersonOrThrow_throwPersonNotFoundException_whenPersonNotFound(){
+        when(personRepository.findByPublicId(PUBLIC_ID)).thenReturn(Optional.empty());
+        assertThatThrownBy(() -> personService.getPersonOrThrow(PUBLIC_ID))
+                .isInstanceOf(PersonNotFoundException.class);
+    }
 }
