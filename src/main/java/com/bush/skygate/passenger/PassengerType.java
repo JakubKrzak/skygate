@@ -4,7 +4,7 @@ package com.bush.skygate.passenger;
  * Passenger category by age. Each type accepts a fixed age range in full years.
  */
 public enum PassengerType {
-    ADT(12, Integer.MAX_VALUE),
+    ADT(12, 130),
     CHD(2, 11),
     INF(0, 1);
 
