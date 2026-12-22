@@ -1,5 +1,6 @@
 package com.bush.skygate.common.error;
 
+import com.bush.skygate.passenger.exception.AccompanyingPassengerNotFoundException;
 import org.springframework.http.HttpStatus;
 
 /**
@@ -21,7 +22,8 @@ public enum ErrorCode {
     PERSON_NOT_FOUND(HttpStatus.NOT_FOUND),
 
     INFANT_REQUIRES_ADULT(HttpStatus.UNPROCESSABLE_CONTENT),
-    PASSENGER_AGE_MISMATCH(HttpStatus.UNPROCESSABLE_CONTENT);
+    PASSENGER_AGE_MISMATCH(HttpStatus.UNPROCESSABLE_CONTENT),
+    ACCOMPANYING_PASSENGER_NOT_FOUND(HttpStatus.NOT_FOUND);
 
     private final HttpStatus status;
 

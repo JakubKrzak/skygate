@@ -10,6 +10,7 @@ import com.bush.skygate.flight.exception.FlightNotFoundException;
 import com.bush.skygate.flight.exception.FlightNotScheduledException;
 import com.bush.skygate.passenger.dto.PassengerCreateRequest;
 import com.bush.skygate.passenger.dto.PassengerCreateResponse;
+import com.bush.skygate.passenger.exception.AccompanyingPassengerNotFoundException;
 import com.bush.skygate.passenger.exception.PassengerAgeMismatchException;
 import com.bush.skygate.passenger.exception.PassengerAlreadyExistsException;
 import com.bush.skygate.person.Person;
@@ -102,7 +103,7 @@ public class PassengerService {
     private Passenger getAccompanyingPassengerOrThrow(UUID publicId) {
         Optional<Passenger> accompanyingPassenger = passengerRepository.findByPublicId(publicId);
         if (accompanyingPassenger.isEmpty()) {
-            throw new PersonNotFoundException(publicId);
+            throw new AccompanyingPassengerNotFoundException(publicId);
         }
         return accompanyingPassenger.get();
 
@@ -123,7 +124,7 @@ public class PassengerService {
      * @throws PersonNotFoundException       if the person does not exist
      * @throws PassengerAgeMismatchException if the age does not match the type
      */
-    public Person getPersonAndAssertAgeOrThrow(UUID publicId, PassengerType passengerType, Flight flight) {
+    private Person getPersonAndAssertAgeOrThrow(UUID publicId, PassengerType passengerType, Flight flight) {
         Person person = personService.getPersonOrThrow(publicId);
         assertPersonAge(person, passengerType, flight);
         return person;
