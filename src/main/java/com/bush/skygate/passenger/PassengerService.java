@@ -10,6 +10,7 @@ import com.bush.skygate.flight.exception.FlightNotFoundException;
 import com.bush.skygate.flight.exception.FlightNotScheduledException;
 import com.bush.skygate.passenger.dto.PassengerCreateRequest;
 import com.bush.skygate.passenger.dto.PassengerCreateResponse;
+import com.bush.skygate.passenger.exception.AccompanyingPassengerFlightMismatchException;
 import com.bush.skygate.passenger.exception.AccompanyingPassengerNotFoundException;
 import com.bush.skygate.passenger.exception.PassengerAgeMismatchException;
 import com.bush.skygate.passenger.exception.PassengerAlreadyExistsException;
@@ -72,7 +73,7 @@ public class PassengerService {
         Booking booking = bookingService.getBookingConfirmedOrThrow(request.bookingId());
         Person person = getPersonAndAssertAgeOrThrow(request.personId(), request.passengerType(), flight);
 
-        Passenger accompanyingPassenger = resolveAccompanyingPassenger(request.accompanyingPassengerId(), request.passengerType());
+        Passenger accompanyingPassenger = resolveAccompanyingPassenger(request.accompanyingPassengerId(), request.passengerType(), flight);
 
         Passenger passengerEntity = mapper.toEntity(flight, person, booking, accompanyingPassenger,
                 request.ticketNumber(), request.passengerType(), request.cabinClass());
@@ -87,12 +88,19 @@ public class PassengerService {
     }
 
     @Nullable
-    private Passenger resolveAccompanyingPassenger(UUID accompanyingPassengerId, PassengerType passengerType) {
+    private Passenger resolveAccompanyingPassenger(UUID accompanyingPassengerId, PassengerType passengerType, Flight flight) {
         if (!requiresAccompanyingPassenger(passengerType)) {
             return null;
         }
+        Passenger accompanyingPassenger = getAccompanyingPassengerOrThrow(accompanyingPassengerId);
+        assertAccompanyingPassengerIsFromTheSameFlight(accompanyingPassenger, flight);
+        return accompanyingPassenger;
+    }
 
-        return getAccompanyingPassengerOrThrow(accompanyingPassengerId);
+    private void assertAccompanyingPassengerIsFromTheSameFlight(Passenger accompanyingPassenger, Flight flight){
+        if(!accompanyingPassenger.getFlight().getPublicId().equals(flight.getPublicId())){
+            throw new AccompanyingPassengerFlightMismatchException(accompanyingPassenger.getPublicId());
+        }
     }
 
 
