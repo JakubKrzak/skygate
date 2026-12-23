@@ -66,7 +66,6 @@ public class PassengerService {
      * @throws BookingCancelledException   if the booking is not confirmed
      */
     @Transactional
-    @Valid
     public PassengerCreateResponse createPassenger(PassengerCreateRequest request) {
 
         Flight flight = flightService.getScheduledFlight(request.flightId());
