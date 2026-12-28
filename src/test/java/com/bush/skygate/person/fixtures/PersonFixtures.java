@@ -30,6 +30,10 @@ public final class PersonFixtures {
     public static final UUID INFANT_PUBLIC_ID = UUID.fromString("9d3f6a1c-5b82-4e07-8c41-7a2e0b9d6f35");
     public static final String INFANT_DOCUMENT_HASH = "b".repeat(64); // differs from DOCUMENT_HASH: the hash is unique per person
 
+    public static final String TEMPLATE_DOCUMENT_HASH = "c".repeat(64);
+    public static final String TEMPLATE_DOCUMENT_CIPHERTEXT = "dGVtcGxhdGUtY2lwaGVydGV4dA==";
+    public static final String TEMPLATE_KEY_VERSION = "001";
+
     /** Entity as the mapper returns it, before save: no id or timestamps. */
     public static Person createNewPerson() {
         return new Person(
@@ -44,6 +48,29 @@ public final class PersonFixtures {
                 DOCUMENT_HASH,
                 DOCUMENT_CIPHERTEXT,
                 KEY_VERSION
+        );
+    }
+
+    /**
+     * Entity before save with custom personal data. Document hash, ciphertext and key version
+     * are fixed and differ from {@link #createNewPerson()}. The hash is unique in the database,
+     * so only one person created by this method can be saved per test.
+     */
+    public static Person createNewPersonTemplate(String firstName, String lastName, LocalDate dateOfBirth,
+                                                 Gender gender, String nationality, DocumentType documentType,
+                                                 String documentIssuingCountry, LocalDate documentExpiryDate) {
+        return new Person(
+                firstName,
+                lastName,
+                dateOfBirth,
+                gender,
+                nationality,
+                documentType,
+                documentIssuingCountry,
+                documentExpiryDate,
+                TEMPLATE_DOCUMENT_HASH,
+                TEMPLATE_DOCUMENT_CIPHERTEXT,
+                TEMPLATE_KEY_VERSION
         );
     }
 
