@@ -1,8 +1,10 @@
 package com.bush.skygate.passenger;
 
 import com.bush.skygate.booking.Booking;
+import com.bush.skygate.booking.BookingFixtures;
 import com.bush.skygate.booking.BookingService;
 import com.bush.skygate.flight.Flight;
+import com.bush.skygate.flight.FlightFixtures;
 import com.bush.skygate.flight.FlightService;
 import com.bush.skygate.passenger.dto.PassengerCreateRequest;
 import com.bush.skygate.passenger.dto.PassengerCreateResponse;
@@ -55,8 +57,8 @@ public class PassengerServiceTest {
     @Test
     void createPassenger_returnPassengerCreateResponse_whenRequestIsValid() {
         Passenger passenger = createPassenger();
-        Flight flight = createFlight();
-        Booking booking = createBooking();
+        Flight flight = FlightFixtures.createNewFlight();
+        Booking booking = BookingFixtures.createNewBooking();
         Person person = PersonFixtures.createSavedPerson();
         PassengerCreateRequest request = createPassengerCreateRequest();
         PassengerCreateResponse response = createPassengerCreateResponse();
@@ -76,14 +78,14 @@ public class PassengerServiceTest {
     @ParameterizedTest
     @CsvSource({"INF, 2", "CHD, 1", "CHD, 12", "ADT, 11"})
     void createPassenger_throws_whenAgeDoesNotMatchType(PassengerType type, int age) {
-        Flight flight = createFlight();
+        Flight flight = FlightFixtures.createNewFlight();
         Person person = PersonFixtures.createSavedPerson();
 
         ReflectionTestUtils.setField(person, "dateOfBirth", flight.getScheduledDepartureDate().minusYears(age));
         PassengerCreateRequest request = new PassengerCreateRequest(FLIGHT_ID, PersonFixtures.PUBLIC_ID, BOOKING_ID, null, TICKET_NUMBER, type, CABIN_CLASS_ECONOMY);
 
         when(flightService.getScheduledFlight(FLIGHT_ID)).thenReturn(flight);
-        when(bookingService.getBookingConfirmedOrThrow(BOOKING_ID)).thenReturn(createBooking());
+        when(bookingService.getBookingConfirmedOrThrow(BOOKING_ID)).thenReturn(BookingFixtures.createNewBooking());
         when(personService.getPersonOrThrow(PersonFixtures.PUBLIC_ID)).thenReturn(person);
 
         assertThatThrownBy(() -> passengerService.createPassenger(request)).isInstanceOf(PassengerAgeMismatchException.class);
@@ -99,7 +101,7 @@ public class PassengerServiceTest {
         Passenger infantPassenger = createInfantPassenger(accompanyingPassenger);
         Passenger savedInfantPassenger = createSavedInfantPassenger();
         Flight flight = accompanyingPassenger.getFlight();
-        Booking booking = createBooking();
+        Booking booking = BookingFixtures.createNewBooking();
         PassengerCreateResponse response = createInfantPassengerCreateResponse();
 
         when(flightService.getScheduledFlight(request.flightId())).thenReturn(flight);
@@ -119,8 +121,8 @@ public class PassengerServiceTest {
     void createPassenger_throwAccompanyingPassengerNotFoundException_whenAccompanyingPassengerNotFound() {
         PassengerCreateRequest request = createInfantPassengerCreateRequest();
         Person infantPerson = PersonFixtures.createSavedInfantPerson();
-        Flight flight = createFlight();
-        Booking booking = createBooking();
+        Flight flight = FlightFixtures.createNewFlight();
+        Booking booking = BookingFixtures.createNewBooking();
 
 
         when(flightService.getScheduledFlight(request.flightId())).thenReturn(flight);
@@ -139,9 +141,9 @@ public class PassengerServiceTest {
     void createPassenger_throwsAccompanyingPassengerFlightMismatchException_whenAccompanyingPassengerIsFromDifferentFlight() {
         PassengerCreateRequest request = createInfantPassengerCreateRequest();
         Person infantPerson = PersonFixtures.createSavedInfantPerson();
-        Flight flight = createFlight();
+        Flight flight = FlightFixtures.createNewFlight();
         ReflectionTestUtils.setField(flight, "publicId", OTHER_FLIGHT_ID);
-        Booking booking = createBooking();
+        Booking booking = BookingFixtures.createNewBooking();
         Passenger accompanyingPassenger = createSavedAccompanyingPassenger();
 
 
