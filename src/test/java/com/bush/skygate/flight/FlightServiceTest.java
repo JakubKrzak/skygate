@@ -156,3 +156,4 @@ public class FlightServiceTest {
                 createDepartureDate(), "A12", FlightStatus.SCHEDULED, null, null);
     }
 }
+
