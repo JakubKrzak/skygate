@@ -6,6 +6,8 @@ import com.bush.skygate.common.error.ErrorCode;
 import com.bush.skygate.flight.dto.FlightCreate;
 import com.bush.skygate.flight.dto.FlightResponse;
 import com.bush.skygate.flight.dto.FlightSummaryResponse;
+import com.bush.skygate.flight.exception.FlightNotFoundException;
+import com.bush.skygate.flight.exception.FlightNotScheduledException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -106,6 +108,32 @@ public class FlightService {
                             flightNumber,
                             origin,
                             scheduledDepartureDate));
+        }
+    }
+
+    /**
+     * Returns the flight entity for use by other services, after checking it is open for booking.
+     *
+     * @param publicId externally visible flight identifier
+     * @return the managed flight entity
+     * @throws FlightNotFoundException     if the flight does not exist
+     * @throws FlightNotScheduledException if the flight is not in {@code SCHEDULED} status
+     */
+    public Flight getScheduledFlight(UUID publicId){
+        Flight flight = getFlightOrThrow(publicId);
+        assertFlightScheduled(flight);
+        return flight;
+    }
+
+    private Flight getFlightOrThrow(UUID publicId){
+        return flightRepository.findByPublicId(publicId)
+                .orElseThrow(() -> new FlightNotFoundException(publicId));
+    }
+
+    private void assertFlightScheduled(Flight flight){
+        FlightStatus flightStatus = flight.getStatus();
+        if(flightStatus != FlightStatus.SCHEDULED){
+            throw new FlightNotScheduledException(flight.getPublicId());
         }
     }
 }

@@ -9,10 +9,24 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.regex.Pattern;
 
+/**
+ * Travel document number as a validated value object.
+ * <p>
+ * Input is normalized (Unicode NFKC, upper case, spaces and dashes removed) and must then contain
+ * 1-20 letters or digits. {@link #toString()} hides the value so it never ends up in logs.
+ *
+ * @param value the normalized document number
+ */
 public record DocumentNumber(String value) {
     private static final Pattern SEPARATORS = Pattern.compile("[\\s-]");
     private static final Pattern VALID_FORMAT = Pattern.compile("^[A-Z0-9]{1,20}$");
 
+    /**
+     * Normalizes and validates the number.
+     *
+     * @throws NullPointerException           if the value is {@code null}
+     * @throws InvalidDocumentNumberException if the normalized value has an invalid format
+     */
     public DocumentNumber{
         value = normalize(Objects.requireNonNull(value, "value must not be null"));
         value = validate(value);

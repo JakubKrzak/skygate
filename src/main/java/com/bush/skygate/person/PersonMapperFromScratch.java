@@ -2,6 +2,10 @@ package com.bush.skygate.person;
 
 import com.bush.skygate.person.dto.PersonCreateRequest;
 
+/**
+ * Hand-written version of {@link PersonMapper}, kept to compare with the MapStruct-generated one.
+ * It is not a Spring bean.
+ */
 public class PersonMapperFromScratch {
     public Person toEntity(PersonCreateRequest request,
                            String documentNumberHash,

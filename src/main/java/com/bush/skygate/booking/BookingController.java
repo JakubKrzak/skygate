@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.UUID;
 
+/** REST endpoints for reading bookings. */
 @RestController
 @RequestMapping("/api/v1/booking")
 public class BookingController {

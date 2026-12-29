@@ -6,6 +6,13 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.UUID;
 
+/**
+ * Full flight details as returned by the API.
+ *
+ * @param publicId externally visible identifier
+ * @param capacity number of seats
+ * @param status   current state of the flight
+ */
 public record FlightResponse(
         UUID publicId,
         String flightNumber,

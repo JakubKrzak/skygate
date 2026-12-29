@@ -8,6 +8,15 @@ import org.hibernate.annotations.UpdateTimestamp;
 import java.time.Instant;
 import java.util.UUID;
 
+/**
+ * Base class for all JPA entities.
+ *
+ * <ul>
+ *   <li>{@code id} is the internal database key and must not leave the application.</li>
+ *   <li>{@code publicId} is the random UUID exposed in the API.</li>
+ *   <li>{@code createdAt} and {@code updatedAt} are filled in by Hibernate.</li>
+ * </ul>
+ */
 @MappedSuperclass
 public abstract class BaseEntity {
 

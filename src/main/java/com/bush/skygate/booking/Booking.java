@@ -9,6 +9,11 @@ import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 import java.util.Locale;
 
+/**
+ * A reservation that groups passengers and holds the contact details of the person who booked.
+ * <p>
+ * Identified externally by {@code publicId} and by a short, human-friendly booking reference.
+ */
 @Entity
 @Table(name = "booking")
 @Getter
@@ -54,6 +59,13 @@ public class Booking extends BaseEntity{
             unique = true)
     private String bookingReference;
 
+    /**
+     * Creates a confirmed booking.
+     *
+     * @param channel          sales channel (e.g. web, mobile); stored in lower case, may be {@code null}
+     * @param language         communication language; {@code en} when {@code null}
+     * @param bookingReference unique 6-character reference shown to the customer
+     */
     public Booking(String channel, String contactName, String email, String contactPhone,
                    BookingLanguage language, String bookingReference){
         this.channel = channel == null ? null : channel.toLowerCase(Locale.ROOT);

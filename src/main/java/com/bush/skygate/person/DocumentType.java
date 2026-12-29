@@ -2,6 +2,9 @@ package com.bush.skygate.person;
 
 import jakarta.persistence.EnumeratedValue;
 
+/**
+ * Type of travel document, stored in the database as a single-letter code.
+ */
 public enum DocumentType {
     PASSPORT("P"),
     ID_CARD("I");

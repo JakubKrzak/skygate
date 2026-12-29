@@ -27,6 +27,13 @@ public final class PersonFixtures {
     public static final String KEY_VERSION = "000";
     public static final Instant CREATED_AT = Instant.parse("2026-01-15T10:00:00Z");
 
+    public static final UUID INFANT_PUBLIC_ID = UUID.fromString("9d3f6a1c-5b82-4e07-8c41-7a2e0b9d6f35");
+    public static final String INFANT_DOCUMENT_HASH = "b".repeat(64); // differs from DOCUMENT_HASH: the hash is unique per person
+
+    public static final String TEMPLATE_DOCUMENT_HASH = "c".repeat(64);
+    public static final String TEMPLATE_DOCUMENT_CIPHERTEXT = "dGVtcGxhdGUtY2lwaGVydGV4dA==";
+    public static final String TEMPLATE_KEY_VERSION = "001";
+
     /** Entity as the mapper returns it, before save: no id or timestamps. */
     public static Person createNewPerson() {
         return new Person(
@@ -44,11 +51,61 @@ public final class PersonFixtures {
         );
     }
 
+    /**
+     * Entity before save with custom personal data. Document hash, ciphertext and key version
+     * are fixed and differ from {@link #createNewPerson()}. The hash is unique in the database,
+     * so only one person created by this method can be saved per test.
+     */
+    public static Person createNewPersonTemplate(String firstName, String lastName, LocalDate dateOfBirth,
+                                                 Gender gender, String nationality, DocumentType documentType,
+                                                 String documentIssuingCountry, LocalDate documentExpiryDate) {
+        return new Person(
+                firstName,
+                lastName,
+                dateOfBirth,
+                gender,
+                nationality,
+                documentType,
+                documentIssuingCountry,
+                documentExpiryDate,
+                TEMPLATE_DOCUMENT_HASH,
+                TEMPLATE_DOCUMENT_CIPHERTEXT,
+                TEMPLATE_KEY_VERSION
+        );
+    }
+
     /** Entity as loaded from the database: id, public id and timestamps set via reflection. */
     public static Person createSavedPerson() {
         Person person = createNewPerson();
         ReflectionTestUtils.setField(person, "id", 1L);
         ReflectionTestUtils.setField(person, "publicId", PUBLIC_ID);
+        ReflectionTestUtils.setField(person, "createdAt", CREATED_AT);
+        ReflectionTestUtils.setField(person, "updatedAt", CREATED_AT);
+        return person;
+    }
+
+    /** Infant entity before save; born 2026-03-01, so 0 years old on the 2026-12-10 departure. */
+    public static Person createNewInfantPerson() {
+        return new Person(
+                "Adam",
+                "Kowalski",
+                LocalDate.of(2026, 3, 1),
+                Gender.M,
+                "POL",
+                DocumentType.PASSPORT,
+                "POL",
+                LocalDate.of(2031, 6, 30),
+                INFANT_DOCUMENT_HASH,
+                DOCUMENT_CIPHERTEXT,
+                KEY_VERSION
+        );
+    }
+
+    /** Infant as loaded from the database: id, public id and timestamps set via reflection. */
+    public static Person createSavedInfantPerson() {
+        Person person = createNewInfantPerson();
+        ReflectionTestUtils.setField(person, "id", 2L);
+        ReflectionTestUtils.setField(person, "publicId", INFANT_PUBLIC_ID);
         ReflectionTestUtils.setField(person, "createdAt", CREATED_AT);
         ReflectionTestUtils.setField(person, "updatedAt", CREATED_AT);
         return person;
