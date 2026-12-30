@@ -10,14 +10,11 @@ import com.bush.skygate.flight.exception.FlightNotFoundException;
 import com.bush.skygate.flight.exception.FlightNotScheduledException;
 import com.bush.skygate.passenger.dto.PassengerCreateRequest;
 import com.bush.skygate.passenger.dto.PassengerCreateResponse;
-import com.bush.skygate.passenger.exception.AccompanyingPassengerFlightMismatchException;
-import com.bush.skygate.passenger.exception.AccompanyingPassengerNotFoundException;
-import com.bush.skygate.passenger.exception.PassengerAgeMismatchException;
-import com.bush.skygate.passenger.exception.PassengerAlreadyExistsException;
+import com.bush.skygate.passenger.dto.PassengerDetailResponse;
+import com.bush.skygate.passenger.exception.*;
 import com.bush.skygate.person.Person;
 import com.bush.skygate.person.PersonService;
 import com.bush.skygate.person.exception.PersonNotFoundException;
-import jakarta.validation.Valid;
 import org.jspecify.annotations.Nullable;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
@@ -84,6 +81,28 @@ public class PassengerService {
             throw new PassengerAlreadyExistsException();
         }
 
+    }
+
+
+    /**
+     * Returns the details of one passenger.
+     *
+     * @param publicId public id of the passenger
+     * @throws PassengerNotFoundException if the passenger does not exist
+     */
+    public PassengerDetailResponse getPassengerDetailByPublicId(UUID publicId){
+        Passenger passenger = getPassengerOrThrow(publicId);
+        return mapper.toDetailResponse(passenger);
+    }
+
+    /**
+     * Loads a passenger together with its relations.
+     *
+     * @throws PassengerNotFoundException if the passenger does not exist
+     */
+    private Passenger getPassengerOrThrow(UUID publicId){
+        return passengerRepository.findDetailByPublicId(publicId)
+                .orElseThrow(() -> new PassengerNotFoundException(publicId));
     }
 
     @Nullable
