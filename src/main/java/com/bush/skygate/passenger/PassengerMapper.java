@@ -2,15 +2,14 @@ package com.bush.skygate.passenger;
 
 import com.bush.skygate.booking.Booking;
 import com.bush.skygate.flight.Flight;
-import com.bush.skygate.passenger.dto.PassengerCreateRequest;
 import com.bush.skygate.passenger.dto.PassengerCreateResponse;
+import com.bush.skygate.passenger.dto.PassengerDetailResponse;
 import com.bush.skygate.person.Person;
 import org.jspecify.annotations.Nullable;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.ReportingPolicy;
 
-import java.util.UUID;
 
 /**
  * Maps between {@link Passenger} and its DTOs. Related entities are loaded by the service, not here.
@@ -21,7 +20,7 @@ public interface PassengerMapper{
     /**
      * Builds a new passenger from already loaded entities and request values.
      *
-     * @param accompanyingPassenger the adult travelling with an infant, or {@code null}
+     * @param accompanyingPassenger the adult traveling with an infant, or {@code null}
      */
     @Mapping(target = "flight", source = "flight")
     @Mapping(target="person", source = "person")
@@ -46,4 +45,10 @@ public interface PassengerMapper{
     @Mapping(target="bookingId", source="booking.publicId")
     @Mapping(target = "accompanyingPassenger", source="accompanyingPassenger.publicId")
     PassengerCreateResponse toResponse(Passenger passenger);
+
+    /**
+     * Builds the detail response; the person, flight and booking are mapped to nested summaries,
+     * so these relations must be loaded.
+     */
+    PassengerDetailResponse toDetailResponse(Passenger passenger);
 }

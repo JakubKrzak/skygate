@@ -8,7 +8,9 @@ import com.bush.skygate.flight.FlightFixtures;
 import com.bush.skygate.person.DocumentType;
 import com.bush.skygate.person.Gender;
 import com.bush.skygate.person.Person;
+import org.hibernate.SessionFactory;
 import org.hibernate.exception.ConstraintViolationException;
+import org.hibernate.stat.Statistics;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -21,14 +23,14 @@ import org.springframework.test.util.ReflectionTestUtils;
 
 import java.time.LocalDate;
 
-import static com.bush.skygate.passenger.PassengerFixtures.TICKET_NUMBER;
 import static com.bush.skygate.booking.BookingFixtures.createNewBooking;
 import static com.bush.skygate.flight.FlightFixtures.createNewFlight;
+import static com.bush.skygate.passenger.PassengerFixtures.*;
 import static com.bush.skygate.person.fixtures.PersonFixtures.*;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 
-@DataJpaTest
+@DataJpaTest(properties = "spring.jpa.properties.hibernate.generate_statistics=true")
 @Import(TestcontainersConfiguration.class)
 class PassengerRepositoryTest {
 
@@ -267,6 +269,38 @@ class PassengerRepositoryTest {
                 .getSingleResult();
 
         assertThat(stored.toString()).isEqualTo(code);
+
+    }
+
+    @Test
+    void findDetailByPublicId_loadsRelationsInSingleQuery(){
+        TestData data = persistTestData();
+        Passenger saved = entityManager.persist(new Passenger(
+                data.flight,
+                data.person,
+                data.booking,
+                TICKET_NUMBER,
+                PASSENGER_TYPE_ADULT,
+                null,
+                CABIN_CLASS_ECONOMY
+        ));
+        entityManager.flush();
+        entityManager.clear();
+
+        Statistics stats = entityManager.getEntityManager()
+                .getEntityManagerFactory()
+                .unwrap(SessionFactory.class)
+                .getStatistics();
+        stats.clear();
+
+        Passenger found = passengerRepository.findDetailByPublicId(saved.getPublicId())
+                .orElseThrow();
+
+        found.getFlight().getDestination();
+        found.getBooking().getBookingReference();
+        found.getPerson().getGender();
+
+        assertThat(stats.getPrepareStatementCount()).isEqualTo(1);
 
     }
 

@@ -8,9 +8,11 @@ import com.bush.skygate.flight.FlightFixtures;
 import com.bush.skygate.flight.FlightService;
 import com.bush.skygate.passenger.dto.PassengerCreateRequest;
 import com.bush.skygate.passenger.dto.PassengerCreateResponse;
+import com.bush.skygate.passenger.dto.PassengerDetailResponse;
 import com.bush.skygate.passenger.exception.AccompanyingPassengerFlightMismatchException;
 import com.bush.skygate.passenger.exception.AccompanyingPassengerNotFoundException;
 import com.bush.skygate.passenger.exception.PassengerAgeMismatchException;
+import com.bush.skygate.passenger.exception.PassengerNotFoundException;
 import com.bush.skygate.person.Person;
 import com.bush.skygate.person.PersonService;
 import com.bush.skygate.person.fixtures.PersonFixtures;
@@ -154,4 +156,25 @@ public class PassengerServiceTest {
         assertThatThrownBy(() -> passengerService.createPassenger(request)).isInstanceOf(AccompanyingPassengerFlightMismatchException.class);
         verify(passengerRepository, never()).saveAndFlush(any());
     }
+
+    @Test
+    void getPassengerDetailByPublicId_returnPassengerDetailResponse_whenPassengerExists(){
+        Passenger passenger = createPassenger();
+        PassengerDetailResponse expected = createPassengerDetailResponse();
+
+        when(passengerRepository.findDetailByPublicId(PASSENGER_PUBLIC_ID)).thenReturn(Optional.of(passenger));
+        when(passengerMapper.toDetailResponse(passenger)).thenReturn(expected);
+
+        PassengerDetailResponse result = passengerService.getPassengerDetailByPublicId(PASSENGER_PUBLIC_ID);
+
+        assertThat(result).isEqualTo(expected);
+    }
+
+    @Test
+    void getPassengerDetailByPublicId_thrownPassengerNotFoundException_whenPassengerNotExists(){
+        when(passengerRepository.findDetailByPublicId(PASSENGER_PUBLIC_ID)).thenReturn(Optional.empty());
+        assertThatThrownBy(() -> passengerService.getPassengerDetailByPublicId(PASSENGER_PUBLIC_ID))
+                .isInstanceOf(PassengerNotFoundException.class);
+    }
+
 }
