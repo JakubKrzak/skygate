@@ -1,17 +1,18 @@
 package com.bush.skygate.passenger;
 
-import com.bush.skygate.booking.Booking;
 import com.bush.skygate.booking.BookingFixtures;
-import com.bush.skygate.booking.BookingLanguage;
-import com.bush.skygate.flight.Flight;
+import com.bush.skygate.booking.BookingStatus;
+import com.bush.skygate.booking.dto.BookingSummaryResponse;
 import com.bush.skygate.flight.FlightFixtures;
+import com.bush.skygate.flight.dto.FlightSummaryResponse;
 import com.bush.skygate.passenger.dto.PassengerCreateRequest;
 import com.bush.skygate.passenger.dto.PassengerCreateResponse;
+import com.bush.skygate.passenger.dto.PassengerDetailResponse;
+import com.bush.skygate.person.dto.PersonSummaryResponse;
 import com.bush.skygate.person.fixtures.PersonFixtures;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.time.Instant;
-import java.time.LocalDate;
 import java.util.UUID;
 
 /**
@@ -30,7 +31,7 @@ public final class PassengerFixtures {
     public static final UUID OTHER_FLIGHT_ID = UUID.fromString("9d3b7f15-4a82-4c6e-91d0-3f8a5b2c7e64");
     public static final UUID BOOKING_ID = UUID.fromString("b4d8f2a6-1c3e-4b5a-9f70-6e2d8c4a0b19");
 
-    public static final UUID PASSENGER_ID = UUID.fromString("e5a9c3d7-8f21-4c6b-b0a4-2d7e9f1a5c83");
+    public static final UUID PASSENGER_PUBLIC_ID = UUID.fromString("e5a9c3d7-8f21-4c6b-b0a4-2d7e9f1a5c83");
 
     public static final String INFANT_TICKET_NUMBER = "0801234567891"; // ticket_number is unique, so it differs from TICKET_NUMBER
     public static final PassengerType PASSENGER_TYPE_INFANT = PassengerType.INF;
@@ -51,6 +52,22 @@ public final class PassengerFixtures {
                 PASSENGER_TYPE_ADULT,
                 null, // adults have no accompanying passenger
                 CABIN_CLASS_ECONOMY);
+    }
+
+    /**
+     * Adult passenger as loaded from the database, with a saved flight, person and booking.
+     * Its public id is {@link #PASSENGER_PUBLIC_ID}.
+     */
+    public static Passenger createSavedPassenger() {
+        Passenger passenger = new Passenger(
+                FlightFixtures.createSavedFlight(),
+                PersonFixtures.createSavedPerson(),
+                BookingFixtures.createSavedBooking(),
+                TICKET_NUMBER,
+                PASSENGER_TYPE_ADULT,
+                null, // adults have no accompanying passenger
+                CABIN_CLASS_ECONOMY);
+        return asSaved(passenger, 12L, PASSENGER_PUBLIC_ID);
     }
 
     /**
@@ -148,7 +165,7 @@ public final class PassengerFixtures {
      */
     public static PassengerCreateResponse createPassengerCreateResponse() {
         return new PassengerCreateResponse(
-                PASSENGER_ID,
+                PASSENGER_PUBLIC_ID,
                 FLIGHT_ID,
                 PersonFixtures.PUBLIC_ID,
                 BOOKING_ID,
@@ -158,4 +175,32 @@ public final class PassengerFixtures {
                 PASSENGER_TYPE_ADULT,
                 CABIN_CLASS_ECONOMY);
     }
+
+    /**
+     * Detail response of a saved adult passenger, built from the person, flight and booking fixtures.
+     */
+    public static PassengerDetailResponse createPassengerDetailResponse() {
+        return new PassengerDetailResponse(
+                PASSENGER_PUBLIC_ID,
+                TICKET_NUMBER,
+                PassengerStatus.BOOKED,
+                PASSENGER_TYPE_ADULT,
+                CABIN_CLASS_ECONOMY,
+                new PersonSummaryResponse(
+                        PersonFixtures.PUBLIC_ID,
+                        "Jan",
+                        "Kowalski"),
+                new FlightSummaryResponse(
+                        FlightFixtures.PUBLIC_ID,
+                        FlightFixtures.FLIGHT_NUMBER,
+                        FlightFixtures.ORIGIN,
+                        FlightFixtures.DESTINATION,
+                        FlightFixtures.SCHEDULED_DEPARTURE_DATE),
+                new BookingSummaryResponse(
+                        BookingFixtures.PUBLIC_ID,
+                        BookingFixtures.BOOKING_REFERENCE,
+                        BookingStatus.CONFIRMED));
+    }
+
+
 }
